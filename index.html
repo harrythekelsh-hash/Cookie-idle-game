@@ -3,16 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cookie Idle Game</title>
+  <meta name="theme-color" content="#fff7eb">
+  <title>Cookie Idle — The Cozy Bakery</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>Cookie Idle Game</h1>
-    <p>Cookies: <span id="cookies">0</span></p>
-    <button id="bake">Bake a cookie</button>
-  </main>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cookie Idle home"><span>🍪</span> Cookie Idle</a>
+    <div class="top-stats">
+      <span>✨ <strong id="prestige-count">0</strong> heavenly crumbs</span>
+      <button class="quiet-button" id="save-button" type="button">Saved automatically</button>
+    </div>
+  </header>
 
+  <main class="game-layout">
+    <section class="bakery-panel">
+      <div class="eyebrow">YOUR LITTLE CORNER BAKERY</div>
+      <h1>Fresh from the oven</h1>
+      <p class="subtitle">A little sweetness goes a long way.</p>
+
+      <div class="cookie-stage">
+        <button id="bake" class="big-cookie" type="button" aria-label="Bake one cookie">
+          <span aria-hidden="true">🍪</span>
+        </button>
+        <p class="click-hint">Click the cookie to bake one</p>
+      </div>
+
+      <div class="cookie-total">
+        <strong id="cookies">0</strong>
+        <span>cookies in the jar</span>
+      </div>
+      <div class="production">
+        <span>🍯</span>
+        <span><strong id="cps">0</strong> cookies per second</span>
+      </div>
+
+      <div class="divider"></div>
+      <div class="mini-stats">
+        <div><span>BAKED THIS RUN</span><strong id="run-total">0</strong></div>
+        <div><span>ALL-TIME BAKED</span><strong id="all-time-total">0</strong></div>
+      </div>
+      <section class="prestige-card">
+        <div class="prestige-heading"><span>✨</span><div><h2>Ascend</h2><p>Start fresh, bake bigger.</p></div></div>
+        <p class="prestige-copy">Prestige resets your bakery for heavenly crumbs. Each crumb permanently boosts production by 10%.</p>
+        <div class="prestige-progress"><span id="prestige-progress"></span></div>
+        <div class="prestige-footer"><span id="prestige-requirement">Bake 1 million cookies this run</span><strong id="prestige-gain">+0</strong></div>
+        <button id="prestige-button" class="prestige-button" type="button" disabled>Not ready to ascend</button>
+      </section>
+    </section>
+
+    <section class="shop-panel">
+      <div class="section-heading">
+        <div><div class="eyebrow">GROW YOUR BAKERY</div><h2>Buildings</h2></div>
+        <span class="section-count" id="building-count">0 / 20</span>
+      </div>
+      <div id="buildings" class="building-list" aria-live="polite"></div>
+
+      <div class="section-heading lower-heading">
+        <div><div class="eyebrow">A LITTLE BAKING MAGIC</div><h2>Upgrades</h2></div>
+        <span class="section-count" id="upgrade-count">0 / 40</span>
+      </div>
+      <div id="upgrades" class="upgrade-list"></div>
+    </section>
+
+    <aside class="right-column">
+      <section class="side-card">
+        <div class="section-heading compact-heading"><div><div class="eyebrow">MILESTONES</div><h2>Achievements</h2></div><span class="section-count" id="achievement-count">0 / 0</span></div>
+        <div id="achievements" class="achievement-list"></div>
+      </section>
+      <section class="tip-card">
+        <span>💡</span>
+        <div><strong>Bakery tip</strong><p id="bakery-tip">Every building bakes cookies for you—even while you’re away.</p></div>
+      </section>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
